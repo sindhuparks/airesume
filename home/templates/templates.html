@@ -1,0 +1,256 @@
+
+{% load static %}
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Resume Builder</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:Poppins,sans-serif;
+background:#eef4ff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="bg-white/80 backdrop-blur-lg shadow-md sticky top-0 z-50">
+
+<div class="max-w-7xl mx-auto flex justify-between items-center p-5">
+
+<h1 class="text-3xl font-bold text-blue-700">
+AI Resume Builder
+</h1>
+
+<div class="space-x-8 hidden md:flex">
+
+<a href="{% url 'home' %}" class="hover:text-blue-700">Home</a>
+
+<a href="{% url 'templates' %}">Templates</a>
+
+<a href="{% url 'aichat' %}">AI Chat</a>
+
+<a href="{% url 'contact' %}">Contact</a>
+
+</div>
+
+<a href="{% url 'login' %}">
+    <button class="bg-blue-700 text-white px-5 py-2 rounded-xl hover:bg-blue-800">
+        Login
+    </button>
+</a>
+
+</div>
+
+</nav>
+
+{% block content %}
+
+<section class="bg-slate-100 min-h-screen py-16">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Heading -->
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-bold text-slate-800">
+                Choose Your Resume Template
+            </h1>
+
+            <p class="mt-4 text-lg text-gray-600">
+                Select a professional template and build your ATS-friendly resume in minutes.
+            </p>
+        </div>
+
+        <!-- Template Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+
+            <!-- Template 1 -->
+            <div class="bg-white rounded-3xl shadow-lg hover:shadow-2xl transition duration-300 overflow-hidden group">
+
+              <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=800"
+     class="w-full h-80 object-cover rounded-xl">
+
+                <div class="p-6">
+
+                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm">
+                        ATS Friendly
+                    </span>
+
+                    <h2 class="text-2xl font-bold mt-4">
+                        Modern Resume
+                    </h2>
+
+                    <p class="text-gray-600 mt-3">
+                        Clean and elegant layout suitable for software developers and professionals.
+                    </p>
+
+                    <a href="{% url 'resume1' %}"
+                       class="mt-6 inline-block w-full text-center bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold transition">
+                        Use Template
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Template 2 -->
+            <div class="bg-white rounded-3xl shadow-lg hover:shadow-2xl transition duration-300 overflow-hidden group">
+
+                <img src="https://example.com/resume-template.jpg"
+     class="w-full h-80 object-cover group-hover:scale-105 transition duration-300">
+
+                <div class="p-6">
+
+                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
+                        Professional
+                    </span>
+
+                    <h2 class="text-2xl font-bold mt-4">
+                        Executive Resume
+                    </h2>
+
+                    <p class="text-gray-600 mt-3">
+                        Best for experienced professionals, managers and business executives.
+                    </p>
+
+                    <a href="{% url 'resume2' %}"
+                       class="mt-6 inline-block w-full text-center bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-semibold transition">
+                        Use Template
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Template 3 -->
+            <div class="bg-white rounded-3xl shadow-lg hover:shadow-2xl transition duration-300 overflow-hidden group">
+
+                <img src="{% static 'images/template3.jpg' %}"
+                     class="w-full h-80 object-cover group-hover:scale-105 transition duration-300">
+
+                <div class="p-6">
+
+                    <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm">
+                        Creative
+                    </span>
+
+                    <h2 class="text-2xl font-bold mt-4">
+                        Creative Resume
+                    </h2>
+
+                    <p class="text-gray-600 mt-3">
+                        Perfect for designers, UI/UX developers and creative professionals.
+                    </p>
+
+                    <a href="{% url 'resume3' %}"
+                       class="mt-6 inline-block w-full text-center bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-xl font-semibold transition">
+                        Use Template
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Template 4 -->
+            <div class="bg-white rounded-3xl shadow-lg hover:shadow-2xl transition duration-300 overflow-hidden group">
+
+                <img src="{% static 'images/template4.jpg' %}"
+                     class="w-full h-80 object-cover group-hover:scale-105 transition duration-300">
+
+                <div class="p-6">
+
+                    <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-sm">
+                        Minimal
+                    </span>
+
+                    <h2 class="text-2xl font-bold mt-4">
+                        Minimal Resume
+                    </h2>
+
+                    <p class="text-gray-600 mt-3">
+                        A simple one-page resume focused on readability and ATS compatibility.
+                    </p>
+
+                    <a href="{% url 'resume3' %}"
+                       class="mt-6 inline-block w-full text-center bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-xl font-semibold transition">
+                        Use Template
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- AI Resume -->
+            <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl shadow-xl text-white p-8 flex flex-col justify-center">
+
+                <h2 class="text-3xl font-bold">
+                    AI Resume Builder
+                </h2>
+
+                <p class="mt-4 text-blue-100">
+                    Let AI generate your professional resume automatically based on your skills and experience.
+                </p>
+
+                <a href="{% url 'resume' %}"
+                   class="mt-8 bg-white text-blue-700 py-3 rounded-xl text-center font-bold hover:bg-gray-100">
+                    Build with AI
+                </a>
+
+            </div>
+
+            <!-- Coming Soon -->
+            <div class="bg-white border-2 border-dashed border-gray-300 rounded-3xl flex flex-col justify-center items-center p-8">
+
+                <div class="text-7xl">
+                    🚀
+                </div>
+
+                <h2 class="text-2xl font-bold mt-4">
+                    More Templates
+                </h2>
+
+                <p class="text-center text-gray-500 mt-3">
+                    New premium resume designs will be added soon.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<footer class="bg-slate-900 text-white py-10">
+
+<div class="max-w-7xl mx-auto text-center">
+
+<h2 class="text-2xl font-bold">
+AI Resume Builder
+</h2>
+
+<p class="mt-3 text-gray-400">
+Create professional resumes with AI in minutes.
+</p>
+
+<p class="mt-5 text-gray-500">
+© 2026 AI Resume Builder. All Rights Reserved.
+</p>
+
+</div>
+
+</footer>
+{% endblock %}

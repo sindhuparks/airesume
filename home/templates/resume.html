@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Resume</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#ececec;
+padding:30px;
+}
+
+.resume{
+width:794px;
+min-height:1123px;
+margin:auto;
+background:#fff;
+display:flex;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.left{
+width:32%;
+background:#1e293b;
+color:white;
+padding:30px;
+}
+
+.right{
+width:68%;
+padding:35px;
+}
+
+.profile{
+text-align:center;
+margin-bottom:30px;
+}
+
+.profile img{
+width:120px;
+height:120px;
+border-radius:50%;
+border:5px solid white;
+margin-bottom:15px;
+object-fit:cover;
+}
+
+.profile h1{
+font-size:28px;
+margin-bottom:5px;
+}
+
+.profile p{
+font-size:14px;
+color:#d1d5db;
+}
+
+.section{
+margin-bottom:25px;
+}
+
+.section h2{
+font-size:18px;
+border-bottom:2px solid #3b82f6;
+padding-bottom:5px;
+margin-bottom:12px;
+color:#3b82f6;
+}
+
+.left .section h2{
+color:white;
+border-color:#ffffff;
+}
+
+.info p{
+margin-bottom:8px;
+font-size:14px;
+line-height:22px;
+}
+
+ul{
+padding-left:18px;
+}
+
+li{
+margin-bottom:8px;
+font-size:14px;
+line-height:22px;
+}
+
+.education{
+margin-bottom:20px;
+}
+
+.education h3{
+font-size:16px;
+margin-bottom:3px;
+}
+
+.education span{
+font-size:13px;
+color:#666;
+}
+
+.job{
+margin-bottom:20px;
+}
+
+.job h3{
+color:#2563eb;
+font-size:17px;
+margin-bottom:4px;
+}
+
+.job h4{
+font-size:14px;
+font-weight:600;
+margin-bottom:5px;
+}
+
+.job span{
+font-size:13px;
+color:#666;
+}
+
+.project{
+margin-bottom:18px;
+}
+
+.project h3{
+font-size:16px;
+color:#2563eb;
+margin-bottom:5px;
+}
+
+.skills li,
+.language li{
+list-style:square;
+}
+
+button{
+display:block;
+margin:25px auto;
+padding:14px 40px;
+background:#2563eb;
+color:white;
+border:none;
+font-size:17px;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="resume" class="resume">
+
+<div class="left">
+
+<div class="profile">
+
+
+
+<h1>{{name}}</h1>
+
+<p>{{about}}</p>
+
+</div>
+
+<div class="section">
+
+<h2>Contact</h2>
+
+<div class="info">
+
+<p>📞 {{phone}}</p>
+
+<p>✉ {{email}}</p>
+
+<p>🎂 {{age}} Years</p>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Skills</h2>
+
+<ul class="skills">
+
+<li>{{skill1}}</li>
+
+<li>{{skill2}}</li>
+
+<li>{{skill3}}</li>
+
+<li>{{skill4}}</li>
+
+<li>{{skill5}}</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h2>Languages</h2>
+
+<ul class="language">
+
+<li>{{lang1}}</li>
+
+<li>{{lang2}}</li>
+
+<li>{{lang3}}</li>
+
+</ul>
+
+</div>
+
+<div class="section">
+
+<h2>Achievements</h2>
+
+<ul>
+
+<li>{{ach1}}</li>
+
+<li>{{ach2}}</li>
+
+<li>{{ach3}}</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="section">
+
+<h2>Education</h2>
+
+<div class="education">
+
+<h3>{{degree1}}</h3>
+
+<p>{{college1}}</p>
+
+<span>{{year1}}</span>
+
+</div>
+
+<div class="education">
+
+<h3>{{degree2}}</h3>
+
+<p>{{college2}}</p>
+
+<span>{{year2}}</span>
+
+</div>
+
+<div class="education">
+
+<h3>{{degree3}}</h3>
+
+<p>{{college3}}</p>
+
+<span>{{year3}}</span>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Projects</h2>
+
+<div class="project">
+
+<h3>{{project1}}</h3>
+
+<p><strong>Duration:</strong> {{durat1}}</p>
+
+<ul>
+
+<li>{{desc1}}</li>
+
+</ul>
+
+</div>
+
+<div class="project">
+
+<h3>{{project2}}</h3>
+
+<p><strong>Duration:</strong> {{durat2}}</p>
+
+<ul>
+
+<li>{{desc2}}</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Work Experience</h2>
+
+<div class="job">
+
+<h3>{{company1}}</h3>
+
+<h4>{{post1}}</h4>
+
+<span>{{duration1}}</span>
+
+<ul>
+
+<li>{{lin11}}</li>
+
+</ul>
+
+</div>
+
+<div class="job">
+
+<h3>{{company2}}</h3>
+
+<h4>{{post2}}</h4>
+
+<span>{{duration2}}</span>
+
+<ul>
+
+<li>{{lin21}}</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<button onclick="generatePDF()">Download PDF</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+
+function generatePDF() {
+
+    const element = document.getElementById("resume");
+
+    const options = {
+
+        margin: [5,5,5,5],
+
+        filename: "Resume.pdf",
+
+        image: {
+            type: "jpeg",
+            quality: 1
+        },
+
+        html2canvas: {
+            scale: 2,
+            useCORS: true,
+            logging: false,
+            scrollY: 0
+        },
+
+        jsPDF: {
+            unit: "mm",
+            format: "a4",
+            orientation: "portrait"
+        },
+
+        pagebreak: {
+            mode: ['avoid-all', 'css', 'legacy']
+        }
+
+    };
+
+    html2pdf()
+        .set(options)
+        .from(element)
+        .save();
+}
+
+</script>
+
+</body>
+</html>

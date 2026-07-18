@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdn.tailwindcss.com"></script>    
+</head>
+
+<body class="bg-slate-100">
+
+<div class="max-w-7xl mx-auto p-8">
+
+    <div class="bg-gradient-to-r from-blue-700 to-indigo-700 rounded-xl shadow-xl p-8 text-white mb-8">
+
+        <h1 class="text-4xl font-bold text-center">
+            AI Resume Builder
+        </h1>
+
+        <p class="text-center mt-2">
+            Create your Professional Resume
+        </p>
+
+    </div>
+
+<form action="{% url 'resume3' %}" method="POST">
+
+{% csrf_token %}
+
+<!-- PERSONAL -->
+
+<div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+
+<h2 class="text-2xl font-bold text-blue-700 mb-6">
+Personal Information
+</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+<div>
+<label>Name</label>
+<input type="text" name="name" class="w-full mt-2 border rounded-lg p-3">
+</div>
+
+<div>
+<label>Profession</label>
+<input type="text" name="about" class="w-full mt-2 border rounded-lg p-3">
+</div>
+
+<div>
+<label>Age</label>
+<input type="text" name="age" class="w-full mt-2 border rounded-lg p-3">
+</div>
+
+<div>
+<label>Email</label>
+<input type="email" name="email" class="w-full mt-2 border rounded-lg p-3">
+</div>
+
+<div class="md:col-span-2">
+<label>Phone</label>
+<input type="text" name="phone" class="w-full mt-2 border rounded-lg p-3">
+</div>
+
+</div>
+
+</div>
+
+<!-- SKILLS -->
+
+<div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+
+<h2 class="text-2xl font-bold text-blue-700 mb-6">
+Skills
+</h2>
+
+<div class="grid md:grid-cols-5 gap-4">
+
+<input type="text" name="skill1" placeholder="Skill 1" class="border rounded-lg p-3">
+
+<input type="text" name="skill2" placeholder="Skill 2" class="border rounded-lg p-3">
+
+<input type="text" name="skill3" placeholder="Skill 3" class="border rounded-lg p-3">
+
+<input type="text" name="skill4" placeholder="Skill 4" class="border rounded-lg p-3">
+
+<input type="text" name="skill5" placeholder="Skill 5" class="border rounded-lg p-3">
+
+</div>
+
+</div>
+
+<!-- EDUCATION -->
+
+<div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+
+<h2 class="text-2xl font-bold text-blue-700 mb-6">
+Education
+</h2>
+
+<div class="space-y-8">
+
+<!-- Education 1 -->
+
+<div class="grid md:grid-cols-3 gap-5">
+
+<input type="text" name="degree1" placeholder="Degree" class="border rounded-lg p-3">
+
+<input type="text" name="college1" placeholder="College" class="border rounded-lg p-3">
+
+<input type="text" name="year1" placeholder="Year" class="border rounded-lg p-3">
+
+</div>
+
+<!-- Education 2 -->
+
+<div class="grid md:grid-cols-3 gap-5">
+
+<input type="text" name="degree2" placeholder="Degree" class="border rounded-lg p-3">
+
+<input type="text" name="college2" placeholder="College" class="border rounded-lg p-3">
+
+<input type="text" name="year2" placeholder="Year" class="border rounded-lg p-3">
+
+</div>
+
+<!-- Education 3 -->
+
+<div class="grid md:grid-cols-3 gap-5">
+
+<input type="text" name="degree3" placeholder="Degree" class="border rounded-lg p-3">
+
+<input type="text" name="college3" placeholder="College" class="border rounded-lg p-3">
+
+<input type="text" name="year3" placeholder="Year" class="border rounded-lg p-3">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- LANGUAGES -->
+
+<div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+
+<h2 class="text-2xl font-bold text-blue-700 mb-6">
+Languages
+</h2>
+
+<div class="grid md:grid-cols-3 gap-5">
+
+<input type="text" name="lang1" placeholder="Language 1" class="border rounded-lg p-3">
+
+<input type="text" name="lang2" placeholder="Language 2" class="border rounded-lg p-3">
+
+<input type="text" name="lang3" placeholder="Language 3" class="border rounded-lg p-3">
+
+</div>
+
+</div>
+
+<!-- PROJECTS -->
+
+<div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+
+<h2 class="text-2xl font-bold text-blue-700 mb-6">
+Projects
+</h2>
+
+<div class="space-y-8">
+
+<div>
+
+<div class="grid md:grid-cols-2 gap-5">
+
+<input type="text" name="project1" placeholder="Project Title" class="border rounded-lg p-3">
+
+<input type="text" name="durat1" placeholder="Duration" class="border rounded-lg p-3">
+
+</div>
+
+<textarea name="desc1" rows="4" placeholder="Project Description"
+class="w-full border rounded-lg p-3 mt-4"></textarea>
+
+</div>
+
+<div>
+
+<div class="grid md:grid-cols-2 gap-5">
+
+<input type="text" name="project2" placeholder="Project Title" class="border rounded-lg p-3">
+
+<input type="text" name="durat2" placeholder="Duration" class="border rounded-lg p-3">
+
+</div>
+
+<textarea name="desc2" rows="4"
+placeholder="Project Description"
+class="w-full border rounded-lg p-3 mt-4"></textarea>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- EXPERIENCE -->
+
+<div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+
+<h2 class="text-2xl font-bold text-blue-700 mb-6">
+Work Experience
+</h2>
+
+<div class="space-y-8">
+
+<div>
+
+<div class="grid md:grid-cols-3 gap-5">
+
+<input type="text" name="company1" placeholder="Company">
+
+<input type="text" name="post1" placeholder="Position">
+
+<input type="text" name="duration1" placeholder="Duration">
+
+</div>
+
+<textarea name="lin11" rows="3"
+placeholder="Job Description"
+class="w-full border rounded-lg p-3 mt-4"></textarea>
+
+</div>
+
+<div>
+
+<div class="grid md:grid-cols-3 gap-5">
+
+<input type="text" name="company2" placeholder="Company">
+
+<input type="text" name="post2" placeholder="Position">
+
+<input type="text" name="duration2" placeholder="Duration">
+
+</div>
+
+<textarea name="lin21"
+rows="3"
+placeholder="Job Description"
+class="w-full border rounded-lg p-3 mt-4"></textarea>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ACHIEVEMENTS -->
+
+<div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+
+<h2 class="text-2xl font-bold text-blue-700 mb-6">
+Achievements
+</h2>
+
+<div class="space-y-4">
+
+<input type="text" name="ach1"
+placeholder="Achievement 1"
+class="w-full border rounded-lg p-3">
+
+<input type="text" name="ach2"
+placeholder="Achievement 2"
+class="w-full border rounded-lg p-3">
+
+<input type="text" name="ach3"
+placeholder="Achievement 3"
+class="w-full border rounded-lg p-3">
+
+</div>
+
+</div>
+
+<div class="text-center mb-10">
+
+<button
+type="submit"
+class="bg-blue-700 hover:bg-blue-900 text-white px-12 py-4 rounded-xl text-xl font-semibold shadow-lg">
+
+Generate Resume
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</body>
+</html>

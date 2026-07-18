@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Resume Assistant</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 h-screen flex flex-col">
+
+<!-- Navbar -->
+
+<nav class="bg-white/80 backdrop-blur-lg shadow-md sticky top-0 z-50">
+
+<div class="max-w-7xl mx-auto flex justify-between items-center p-5">
+
+<h1 class="text-3xl font-bold text-blue-700">
+AI Resume Builder
+</h1>
+
+<div class="space-x-8 hidden md:flex">
+
+<a href="{% url 'home' %}" class="hover:text-blue-700">Home</a>
+
+<a href="{% url 'templates' %}">Templates</a>
+
+<a href="{% url 'aichat' %}">AI Chat</a>
+
+<a href="{% url 'contact' %}">Contact</a>
+
+</div>
+
+<a href="{% url 'login' %}">
+    <button class="bg-blue-700 text-white px-5 py-2 rounded-xl hover:bg-blue-800">
+        Login
+    </button>
+</a>
+
+</div>
+
+</nav>
+
+<!-- Chat -->
+<div class="flex-1 max-w-5xl mx-auto w-full p-5 flex flex-col">
+
+    <!-- Messages -->
+    <div id="chatBox"
+         class="flex-1 overflow-y-auto bg-white rounded-xl shadow-lg p-6 space-y-6">
+
+        <div class="flex">
+            <div class="bg-blue-600 text-white p-4 rounded-2xl max-w-lg">
+                👋 Hello! I'm your AI Resume Assistant.<br><br>
+
+                Ask me anything about:
+                <ul class="list-disc ml-5 mt-2">
+                    <li>Resume Writing</li>
+                    <li>ATS Resume</li>
+                    <li>Interview Questions</li>
+                    <li>Java</li>
+                    <li>Spring Boot</li>
+                    <li>React</li>
+                    <li>Django</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Input -->
+    <div class="mt-5 bg-white rounded-xl shadow-lg p-4 flex">
+
+        <input
+            id="question"
+            type="text"
+            class="flex-1 border rounded-lg p-3 outline-none"
+            placeholder="Ask anything...">
+
+        <button
+            onclick="sendMessage()"
+            class="ml-4 bg-blue-600 hover:bg-blue-700 text-white px-8 rounded-lg">
+            Send
+        </button>
+
+    </div>
+
+</div>
+<footer class="bg-slate-900 text-white py-10">
+
+<div class="max-w-7xl mx-auto text-center">
+
+<h2 class="text-2xl font-bold">
+AI Resume Builder
+</h2>
+
+<p class="mt-3 text-gray-400">
+Create professional resumes with AI in minutes.
+</p>
+
+<p class="mt-5 text-gray-500">
+© 2026 AI Resume Builder. All Rights Reserved.
+</p>
+
+</div>
+
+</footer>
+
+<script>
+
+const chatBox = document.getElementById("chatBox");
+
+document.getElementById("question").addEventListener("keypress",function(e){
+    if(e.key==="Enter"){
+        sendMessage();
+    }
+});
+
+async function sendMessage(){
+
+    const input=document.getElementById("question");
+
+    const question=input.value.trim();
+
+    if(question==="") return;
+
+    chatBox.innerHTML += `
+    <div class="flex justify-end">
+        <div class="bg-blue-600 text-white p-4 rounded-2xl max-w-lg">
+            ${question}
+        </div>
+    </div>`;
+
+    input.value="";
+
+    chatBox.innerHTML += `
+    <div id="loading" class="flex">
+        <div class="bg-gray-200 p-4 rounded-2xl">
+            🤖 Thinking...
+        </div>
+    </div>`;
+
+    chatBox.scrollTop=chatBox.scrollHeight;
+
+    try{
+
+        const response=await fetch("/api/chat/",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json"
+            },
+
+            body:JSON.stringify({
+                message:question
+            })
+
+        });
+
+        const data=await response.json();
+
+        document.getElementById("loading").remove();
+
+        chatBox.innerHTML += `
+        <div class="flex">
+            <div class="bg-gray-200 p-4 rounded-2xl max-w-lg whitespace-pre-wrap">
+                ${data.reply}
+            </div>
+        </div>`;
+
+    }catch(e){
+
+        document.getElementById("loading").remove();
+
+        chatBox.innerHTML += `
+        <div class="flex">
+            <div class="bg-red-100 text-red-700 p-4 rounded-2xl">
+                Unable to connect to AI server.
+            </div>
+        </div>`;
+
+    }
+
+    chatBox.scrollTop=chatBox.scrollHeight;
+
+}
+
+</script>
+
+</body>
+</html>

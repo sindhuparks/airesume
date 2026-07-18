@@ -1,0 +1,395 @@
+{% load static %}
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Resume Builder</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:Poppins,sans-serif;
+background:#eef4ff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="bg-white/80 backdrop-blur-lg shadow-md sticky top-0 z-50">
+
+<div class="max-w-7xl mx-auto flex justify-between items-center p-5">
+
+<h1 class="text-3xl font-bold text-blue-700">
+AI Resume Builder
+</h1>
+
+<div class="space-x-8 hidden md:flex">
+
+<a href="{% url 'home' %}" class="hover:text-blue-700">Home</a>
+
+<a href="{% url 'templates' %}">Templates</a>
+
+<a href="{% url 'aichat' %}">AI Chat</a>
+
+<a href="{% url 'contact' %}">Contact</a>
+
+</div>
+
+<a href="{% url 'login' %}">
+    <button class="bg-blue-700 text-white px-5 py-2 rounded-xl hover:bg-blue-800">
+        Login
+    </button>
+</a>
+
+</div>
+
+</nav>
+
+<!-- Hero -->
+
+<section class="max-w-7xl mx-auto py-20 px-5 grid md:grid-cols-2 gap-10 items-center">
+
+<div>
+
+<h1 class="text-6xl font-bold leading-tight">
+
+Create Your
+
+<span class="text-blue-700">
+
+AI Resume
+
+</span>
+
+in Minutes
+
+</h1>
+
+<p class="mt-8 text-gray-600 text-lg">
+
+Generate ATS Friendly Resume with AI.
+Choose professional templates and download PDF instantly.
+
+</p>
+
+<div class="mt-10 flex gap-5">
+
+<button class="bg-blue-700 text-white px-8 py-4 rounded-xl hover:bg-blue-800">
+
+Create Resume
+
+</button>
+
+<button class="border-2 border-blue-700 px-8 py-4 rounded-xl">
+
+Explore Templates
+
+</button>
+
+</div>
+
+</div>
+
+<!-- AI Chat -->
+
+<div class="bg-white rounded-3xl shadow-xl p-6">
+
+<div class="flex items-center gap-3 mb-6">
+
+<div class="h-12 w-12 rounded-full bg-blue-700 flex items-center justify-center text-white text-xl">
+
+🤖
+
+</div>
+
+<h2 class="text-xl font-bold">
+
+AI Assistant
+
+</h2>
+
+</div>
+
+<div class="space-y-4">
+
+<div class="bg-gray-100 p-4 rounded-xl">
+
+👤 Create Java Developer Resume
+
+</div>
+
+<div class="bg-blue-700 text-white p-4 rounded-xl">
+
+🤖 Sure!
+
+I created an ATS Friendly Resume.
+
+Skills Added
+
+✔ Java
+
+✔ Spring Boot
+
+✔ React
+
+✔ SQL
+
+✔ REST API
+
+</div>
+
+<div class="bg-gray-100 p-4 rounded-xl">
+
+👤 Download PDF
+
+</div>
+
+<div class="bg-blue-700 text-white p-4 rounded-xl">
+
+📄 Resume Generated Successfully
+
+</div>
+
+</div>
+
+<input
+
+type="text"
+
+placeholder="Ask AI..."
+
+class="mt-5 w-full border rounded-xl p-3 outline-none">
+
+</div>
+
+</section>
+
+<!-- Templates -->
+
+<section class="max-w-7xl mx-auto py-16 px-5">
+
+<h2 class="text-4xl font-bold text-center">
+
+Choose Resume Template
+
+</h2>
+
+<p class="text-center text-gray-500 mt-3">
+
+Select one professional template
+
+</p>
+
+<div class="grid md:grid-cols-4 gap-8 mt-12">
+
+<!-- Card -->
+
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-105 duration-300">
+
+<img
+
+src="https://picsum.photos/300/400?1"
+
+class="h-80 w-full object-cover">
+
+<div class="p-5">
+
+<h3 class="font-bold text-xl">
+
+Modern
+
+</h3>
+<a href="{% url 'resumetype1' %}">
+    <button class="mt-5 w-full bg-blue-700 text-white py-3 rounded-xl">
+        Use Template
+    </button>
+</a>
+</div>
+
+</div>
+
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-105 duration-300">
+
+<img
+
+src="https://picsum.photos/300/400?2"
+
+class="h-80 w-full object-cover">
+
+<div class="p-5">
+
+<h3 class="font-bold text-xl">
+
+Professional
+
+</h3>
+
+<a href="{% url 'resumetype2' %}">
+    <button class="mt-5 w-full bg-blue-700 text-white py-3 rounded-xl">
+        Use Template
+    </button>
+</a>
+
+</div>
+
+</div>
+
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-105 duration-300">
+
+<img
+
+src="https://picsum.photos/300/400?3"
+
+class="h-80 w-full object-cover">
+
+<div class="p-5">
+
+<h3 class="font-bold text-xl">
+
+Executive
+
+</h3>
+
+<a href="{% url 'resumetype3' %}">
+    <button class="mt-5 w-full bg-blue-700 text-white py-3 rounded-xl">
+        Use Template
+    </button>
+</a>
+
+</div>
+
+</div>
+
+<div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:scale-105 duration-300">
+
+<img
+
+src="https://picsum.photos/300/400?4"
+
+class="h-80 w-full object-cover">
+
+<div class="p-5">
+
+<h3 class="font-bold text-xl">
+
+Creative
+
+</h3>
+
+<a href="{% url 'resumetype4' %}">
+    <button class="mt-5 w-full bg-blue-700 text-white py-3 rounded-xl">
+        Use Template
+    </button>
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Features -->
+
+<section class="bg-white py-20">
+
+<div class="max-w-7xl mx-auto px-5">
+
+<h2 class="text-4xl font-bold text-center">
+
+Why Choose AI Resume Builder?
+
+</h2>
+
+<div class="grid md:grid-cols-4 gap-8 mt-14">
+
+<div class="bg-blue-50 rounded-2xl p-8 text-center">
+
+<h1 class="text-5xl">🤖</h1>
+
+<h3 class="font-bold mt-4">
+
+AI Writing
+
+</h3>
+
+</div>
+
+<div class="bg-blue-50 rounded-2xl p-8 text-center">
+
+<h1 class="text-5xl">📄</h1>
+
+<h3 class="font-bold mt-4">
+
+ATS Friendly
+
+</h3>
+
+</div>
+
+<div class="bg-blue-50 rounded-2xl p-8 text-center">
+
+<h1 class="text-5xl">⚡</h1>
+
+<h3 class="font-bold mt-4">
+
+Fast Resume
+
+</h3>
+
+</div>
+
+<div class="bg-blue-50 rounded-2xl p-8 text-center">
+
+<h1 class="text-5xl">⬇</h1>
+
+<h3 class="font-bold mt-4">
+
+PDF Download
+
+</h3>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Footer -->
+
+<footer class="bg-slate-900 text-white py-10">
+
+<div class="max-w-7xl mx-auto text-center">
+
+<h2 class="text-2xl font-bold">
+AI Resume Builder
+</h2>
+
+<p class="mt-3 text-gray-400">
+Create professional resumes with AI in minutes.
+</p>
+
+<p class="mt-5 text-gray-500">
+© 2026 AI Resume Builder. All Rights Reserved.
+</p>
+
+</div>
+
+</footer>
+
+</body>
+</html>
